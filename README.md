@@ -41,8 +41,8 @@ the 0255 skins.
 - A charger on the car battery, or the engine running outdoors. Car parked.
 - A phone that offers covers over Bluetooth. The original project also saw it work with Android.
 
-Copy the **contents** of `card/` to the root of the SD card. Each step below is a file: copy it over `toolbox.sh` on the card,
-then run `Tools -> Run toolbox.sh`. Do not edit the scripts with Windows Notepad, and do not format the card later: the undo
+Copy the **contents** of `card/` to the root of the SD card. Each step below is a file: copy it over and rename it to `toolbox.sh` on the card (deleting/renaming the previous toolbox.sh),
+then run `Tools -> Run toolbox.sh`. Do not edit the scripts with Windows Notepad, and DO NOT format the card later: the undo
 files are on it.
 
 Check that `btcover_module` on the card holds `btmodtool` (no file extension, 32,264 bytes), `c300.covp` and `d408.covp`.
