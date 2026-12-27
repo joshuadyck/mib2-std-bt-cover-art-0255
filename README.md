@@ -3,6 +3,13 @@
 Shows the cover of the current song on the Bluetooth music screen of a VW MIB2 Standard unit (TechniSat/Preh, PQ) with
 software 0255.
 
+<img src="docs/screens/music_screen.png" width="640" alt="Simulated Bluetooth music screen with a cover on the right, artist, album and song on the left">
+
+> **Simulated picture, not a photo.** It is redrawn from the screen layout and graphics of the 0255 software, not captured from
+> a running unit. The design, icons and backgrounds belong to Volkswagen or its suppliers. They are shown only to illustrate the result and
+> are not covered by this repository's licence. The cover was drawn for this picture; song details, time and
+> temperature are made up, and the font is a similar free one. Your unit may show another design.
+
 This is a port of [Adamantyn/mib2-std-bt-cover-art](https://github.com/Adamantyn/mib2-std-bt-cover-art) (MIT, commit `042037a`).
 The idea, the screen patch, the module patch and the tools on the card are that project's work. New here: the receiver
 patch for the 0255 wireless adapter program, step-by-step card scripts, a read-only module check, and a check for the case
@@ -50,8 +57,8 @@ Check that `btcover_module` on the card holds `btmodtool` (no file extension, 32
 
 <img src="docs/screens/0_menu.png" width="560" alt="Tools menu with the entry Run toolbox.sh script from the root of the Toolbox drive">
 
-The pictures on this page are simulated: the text is what the scripts print, the look of the menu is approximate. Apart
-from the one without a cover, they show the case that all goes well.
+The pictures of the menu and the script output are simulated too: the text is what the scripts print, the look of the menu
+is approximate. Apart from the one without a cover, they show the case that all goes well.
 
 ## Install
 
@@ -187,7 +194,8 @@ module patch are in the original project.
 MIT, see [LICENSE](LICENSE). Original project: Copyright (c) 2026 Serge. These files are unchanged copies from it:
 `btcover_files_screen.sh`, `btcover_files_screen_undo.sh`, `btcover_module_run.sh`, `toolbox_btcover_files.sh`, `hmipatch`,
 `btmodtool`, `c300.covp`, `d408.covp`. `hmipatch` contains parts of zlib 1.3.1 (zlib licence, Copyright (C) 1995-2024 Jean-loup
-Gailly and Mark Adler). No factory software is included.
+Gailly and Mark Adler). No factory software is included. The picture of the music screen shows
+factory graphics, see the note below it.
 
 Not affiliated with, endorsed by or connected to Volkswagen AG, the Volkswagen Group, TechniSat or Alps. All names are used
 only to say what the tools are for.
