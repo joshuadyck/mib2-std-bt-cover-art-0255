@@ -15,6 +15,16 @@ This is a port of [Adamantyn/mib2-std-bt-cover-art](https://github.com/Adamantyn
 The idea, the screen patch, the module patch and the tools on the card are that project's work. New here: the receiver
 patch for the 0255 wireless adapter program, step-by-step card scripts, a read-only module check, and a check for the case
 that no cover shows.
+## Contents
+  - [Status](#status)
+  - [How it works](#how-it-works)
+  - [What you need](#what-you-need)
+  - [Install](#install)
+  - [Undo](#undo)
+  - [Private Files](#private-files)
+  - [What was checked](#what-was-checked)
+  - [Building the receiver](#building-the-receiver)
+  - [Credits and licence](#credits-and-licence)
 
 ## Status
 
