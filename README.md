@@ -16,10 +16,10 @@ The idea, the screen patch, the module patch and the tools on the card are that 
 patch for the 0255 wireless adapter program, step-by-step card scripts, a read-only module check, and a check for the case
 that no cover shows.
 ## Contents
+  - ### [Install](#install)
   - [Status](#status)
   - [How it works](#how-it-works)
   - [What you need](#what-you-need)
-  - [Install](#install)
   - [Undo](#undo)
   - [Private Files](#private-files)
   - [What was checked](#what-was-checked)
