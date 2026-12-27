@@ -4,3 +4,4 @@
 *.covp  binary
 card/btcover_files/hmipatch    binary
 card/btcover_module/btmodtool  binary
+*.png   binary

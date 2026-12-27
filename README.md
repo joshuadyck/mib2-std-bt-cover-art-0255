@@ -48,6 +48,11 @@ files are on it.
 Check that `btcover_module` on the card holds `btmodtool` (no file extension, 32,264 bytes), `c300.covp` and `d408.covp`.
 `btmodtool` is a program for the head unit, so a virus scanner on the PC may remove it.
 
+<img src="docs/screens/0_menu.png" width="560" alt="Tools menu with the entry Run toolbox.sh script from the root of the Toolbox drive">
+
+The pictures on this page are simulated: the text is what the scripts print, the look of the menu is approximate. Apart
+from the one without a cover, they show the case that all goes well.
+
 ## Install
 
 ### 1. Look at the module: `toolbox_1_info.sh` (already in place as `toolbox.sh`)
@@ -55,11 +60,27 @@ Check that `btcover_module` on the card holds `btmodtool` (no file extension, 32
 Switch off Bluetooth and WLAN on the unit, wait a minute after the start, run it, then restart (hold the power knob about
 10 s). Go on only if it says `stock D408` or `stock C300`. If the module does not answer, try once more with Bluetooth on.
 
+<img src="docs/screens/1_info.png" width="560" alt="Output of step 1: program checksum 274de8ab, stock D408">
+
 ### 2. Screen and receiver: `toolbox_2_files.sh`
 
 1. Run it. If it says `ATTENTION: the receiver is NOT installed`, stop.
 2. Restart and check that the unit works as before.
 3. Run it **again** to confirm. Without that, the old files come back by themselves at the 4th start.
+
+First run:
+
+<img src="docs/screens/2a_files_first_run.png" width="560" alt="End of the first run: check result all files as expected, restart and run once more">
+
+The screen shows the end of the output; [all 57 lines](docs/screens/full/2a_files_first_run.png).
+
+Second run, after the restart:
+
+<img src="docs/screens/2b_files_second_run.png" width="560" alt="End of the second run: finished, everything is installed and permanent">
+
+The screen shows the end of the output; [all 41 lines](docs/screens/full/2b_files_second_run.png).
+
+`view file skin1: not a file the patch files know (left alone)` is normal: the skins are left as they are on purpose.
 
 ### 3. The module: `toolbox_1b_backup.sh`, then `toolbox_3_module.sh`
 
@@ -72,6 +93,20 @@ This is the risky step.
    the program once more, and never writes outside the program area.
 4. If it says `NOT finished`: **leave the unit on** and run it again. It carries on from the saved file.
 5. Restart and switch Bluetooth on.
+
+Module check (`toolbox_1b_backup.sh`):
+
+<img src="docs/screens/3a_module_check.png" width="560" alt="End of the module check: result, ready for step 3">
+
+The screen shows the end of the output; [all 35 lines](docs/screens/full/3a_module_check.png).
+
+Module write (`toolbox_3_module.sh`):
+
+<img src="docs/screens/3b_module_write.png" width="560" alt="End of the module write: finished, written and checked">
+
+The screen shows the end of the output; [all 43 lines](docs/screens/full/3b_module_write.png).
+
+The `10 to 14 minutes` on the screen is the original project's figure. The first 0255 unit took 3 min 12 s.
 
 Why Bluetooth off: the unit's own Bluetooth program can reset the module when one of its requests gets no answer. That comes
 from reading the 0255 program.
@@ -99,12 +134,30 @@ the phone keeps what it learned at the old pairing.
 | `stage 5 A B C` | fetch finished; A = the phone's answer code, C = bytes |
 | `start`, `end`, `written` | the picture on its way into the unit |
 
+Pictures arrive (the sizes are examples):
+
+<img src="docs/screens/4_check_ok.png" width="560" alt="Cover check: pictures reach the unit, 4 seen">
+
+No picture arrives:
+
+<img src="docs/screens/4_check_none.png" width="560" alt="Cover check: no picture came, next toolbox_5_log.sh">
+
+Log version in place (`toolbox_5_log.sh`):
+
+<img src="docs/screens/5_log.png" width="560" alt="Receiver with log is in place, restart and run the check again">
+
 ## Undo
 
 - `toolbox_undo_module.sh`: writes the saved module program back. Needs the same card.
 - `toolbox_undo_files.sh`: old screen, receiver and start script. Also removes the log version from `toolbox_5_log.sh`.
 - On a D408 module, step 3 will probably be refused after an undo, because 1,780 unused bytes stay behind the program.
   Bluetooth itself is not affected.
+
+Undo of step 2 (`toolbox_undo_files.sh`):
+
+<img src="docs/screens/undo_files.png" width="560" alt="End of the undo: old file back and verified, restart the unit">
+
+The screen shows the end of the output; [all 26 lines](docs/screens/full/undo_files.png).
 
 ## Private files
 
