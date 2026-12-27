@@ -1,0 +1,6 @@
+# The unit's shell does not run scripts with Windows line ends
+*.sh    text eol=lf
+*.btp   binary
+*.covp  binary
+card/btcover_files/hmipatch    binary
+card/btcover_module/btmodtool  binary

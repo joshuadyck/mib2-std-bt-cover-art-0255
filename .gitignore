@@ -1,0 +1,14 @@
+.DS_Store
+# private files of your own unit: never commit
+*.bin
+card/btcover_files/undo/
+*.before_btcover
+# records and marks the card scripts write
+card/btcover_module/*.txt
+card/btcover_files/*.txt
+# factory adapter program and build output
+source_0255/base/
+source_0255/out/
+source_0255/outlog/
+source_0255/test/*.so
+source_0255/test/*.o

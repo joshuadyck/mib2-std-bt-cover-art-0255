@@ -1,0 +1,18 @@
+Receiver for the wireless adapter program of MST2_EU_VW_PQ_P0255T (unit with navigation)
+stock program sha256 337a0e7b17a28d6c0c35335cc6e33618816afa0f6df8250a0cef0c490d5c720e
+HifLib::ParseMessage 0x1737e4, return point 0x1737e8, log function 0x1201e8.
+
+From the original project: mk_patchfile.py unchanged; mk_wa.py with this program's sha256 added; cover.c and wa.h with a log
+added that only exists with -DCOVER_LOG.
+
+Build (clang, ld.lld, Python 3 with pyelftools):
+  mkdir -p base out outlog
+  copy your own unit's stock adapter program to base/wirelessadapter.eu0255.stock
+  sh build.sh        -> out/adapter_eu0255nav.btp         sha256 of the patched program 968b07bc...
+  sh build_log.sh    -> outlog/adapter_eu0255nav_log.btp  sha256 of the patched program 07f2e4a6...
+
+Test in an ARM emulator (Python 3 with unicorn and pyelftools), after the build:
+  clang --target=armv7a-unknown-linux-gnueabi -march=armv7-a -mfloat-abi=soft -ffreestanding -fPIC -c test/fakelibc.c -o test/fakelibc.o
+  ld.lld -shared --hash-style=sysv -z max-page-size=0x1000 -o test/fakelibc.so test/fakelibc.o
+  python3 -I test/emu.py
+  python3 -I test/emu_log.py
